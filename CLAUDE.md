@@ -59,3 +59,4 @@ Single-context layout: `GLOSSARY.md` and `docs/adr/` live at the repo root. See 
 - `safe-skill-install` 已於 2026-12-15 修正：掃描器路徑改指共用目錄、決策表翻正為「分數越高越危險，≥51 不安裝」。
 - 2026-12-19 MCP 驗證：三份設定檔定義一致（filesystem、fetch、playwright 均為絕對路徑），實測 filesystem、fetch、playwright、github 四個 server 連線全部正常。
 - 2026-12-19 技能轉共用：`mattpocock/skills` 原為 Claude Code 外掛（v1.3.2），已將其中 11 個技能（code-review、codebase-design、diagnosing-bugs、domain-modeling、pr、prototype、research、tdd、wizard、grilling、writing-for-agents）複製到 `~/.agents/skills/` 並補符號連結，原外掛已解除安裝。三工具均已驗證載入。
+- 2026-12-19 CC Switch 技能轉共用：CC Switch 原存放在 `~/.cc-switch/skills/` 的 6 個技能（find-skills、graphify、ponytail、skill-security、ui-ux-pro-max、using-superpowers）已遷移至 `~/.agents/skills/`，`~/.cc-switch/skills/` 已清空；Claude Code 與 Hermes 的符號連結重新指向共用目錄。共用目錄現有 20 個技能，OpenClaw 原生掃描即可全部取得。
