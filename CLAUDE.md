@@ -57,3 +57,4 @@ Single-context layout: `GLOSSARY.md` and `docs/adr/` live at the repo root. See 
 - 測試 agent 是否載入技能/MCP 時，一律開新 session（OpenClaw 加 `--session-id <新代號>`），否則會被主 session 的舊對話脈絡誤導。
 - CC Switch 重啟前先確認設定已存檔；它將 skills 同步到 Claude Code/Hermes 的方式是「符號連結優先、既有真實目錄則維持副本」。
 - `safe-skill-install` 已於 2026-12-15 修正：掃描器路徑改指共用目錄、決策表翻正為「分數越高越危險，≥51 不安裝」。
+- 2026-12-19 MCP 驗證：三份設定檔定義一致（filesystem、fetch、playwright 均為絕對路徑），實測 filesystem、fetch、playwright、github 四個 server 連線全部正常。
