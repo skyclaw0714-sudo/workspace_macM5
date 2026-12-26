@@ -77,6 +77,7 @@ claude-mem（`thedotmack/claude-mem`，v17.14.0，Apache-2.0）為 AI agent 提�
 - 腳本會先檢查記憶體（可用需達 18 GB；不足時先請閒置的 ComfyUI 釋放），並限制同時最多 2 張。離開碼 3＝記憶體不足、4＝已有 2 張在跑、5＝找不到模型。
 - ComfyUI 外掛 `~/Documents/預設專案/ComfyUI/custom_nodes/idle_release`：閒置 120 秒後釋放模型（實測 23 GB → 2.5 GB）。
 - `~/.hermes/skills/qianwen` 已改為指向共用目錄的符號連結，原版備份在 `~/.hermes/backups/qianwen-20261226/`。OpenCode 也會直接掃描 `~/.agents/skills/`，不需另外設定。
+- OpenCode 貼圖改圖（2026-12-26）：貼上的圖只存在 `~/.local/share/opencode/opencode.db`，沒有檔案。先跑同資料夾的 `opencode_paste.py` 取得路徑，再交給 `imggen.py --ref`。它靠 OpenCode 提供的 `OPENCODE_SESSION_ID` 鎖定目前對話，在其他工具中不能用；OpenCode 改版後若失效，先查 `session_message` 的格式。
 - 規格與計畫：`.scratch/image-gen-tuning/`。
 
 ### 注意事項
