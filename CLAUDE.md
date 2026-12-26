@@ -70,6 +70,15 @@ claude-mem（`thedotmack/claude-mem`，v17.14.0，Apache-2.0）為 AI agent 提�
 - 注意：gateway 會警告「can't verify where this plugin came from」（record-missing），因外掛手動置於 extensions 目錄、不在 ClawHub 註冊表；載入與運作正常，無需處理。
 - 維護指令：`npx claude-mem doctor`（健檢）、`npx claude-mem status`（worker 狀態）。
 
+### 本機生圖與影片分工（2026-12-26 調校）
+
+- **生圖一律走 mflux**：共用技能 `qianwen`，入口是 `~/.agents/skills/qianwen/scripts/imggen.py`。**影片與片頭流程才用 ComfyUI**，不要為了生圖啟動它。兩者都用本地模型，不走雲端。
+- 檔位（1024×1024 實測生成時間）：草稿 20 步約 63 秒；成品 40 步加步數快取 0.25 約 90 秒。對照：ComfyUI 的 Qwen-Image fp8 約 74 秒**一步**。
+- 腳本會先檢查記憶體（可用需達 18 GB；不足時先請閒置的 ComfyUI 釋放），並限制同時最多 2 張。離開碼 3＝記憶體不足、4＝已有 2 張在跑、5＝找不到模型。
+- ComfyUI 外掛 `~/Documents/預設專案/ComfyUI/custom_nodes/idle_release`：閒置 120 秒後釋放模型（實測 23 GB → 2.5 GB）。
+- `~/.hermes/skills/qianwen` 已改為指向共用目錄的符號連結，原版備份在 `~/.hermes/backups/qianwen-20261226/`。OpenCode 也會直接掃描 `~/.agents/skills/`，不需另外設定。
+- 規格與計畫：`.scratch/image-gen-tuning/`。
+
 ### 注意事項
 
 - OpenClaw 和 Hermes 的記錄副本分別在 `~/.openclaw/workspace/MEMORY.md` 和 `~/.hermes/MEMORY.md`（2026-12-15 同步建立）；修改共用環境設定時，三份記錄（本檔、兩份 MEMORY.md）要一起更新。
@@ -80,5 +89,5 @@ claude-mem（`thedotmack/claude-mem`，v17.14.0，Apache-2.0）為 AI agent 提�
 - 2026-12-19 新增 Perplexity MCP：本機 stdio 版 `@perplexity-ai/mcp-server`，三份設定檔各加一筆（含 `PERPLEXITY_API_KEY` env），語法驗證通過；API key 只存本機設定檔，切勿 commit 或外流。提供 `perplexity_search`、`perplexity_ask`、`perplexity_research`、`perplexity_reason`、`perplexity_context` 五個工具，依 API key 標準定價計費。
 - 2026-12-19 Perplexity MCP 實測：直接 MCP handshake（initialize→tools/list→tools/call perplexity_search）成功，API key 有效；`claude mcp list` 顯示 ✔ Connected；`hermes mcp test perplexity` 通過（5 個工具）；`openclaw mcp doctor` 顯示 ok（僅警告 key 以明文存於設定檔，屬預期）。
 - 2026-12-19 技能轉共用：`mattpocock/skills` 原為 Claude Code 外掛（v1.3.2），已將其中 11 個技能（code-review、codebase-design、diagnosing-bugs、domain-modeling、pr、prototype、research、tdd、wizard、grilling、writing-for-agents）複製到 `~/.agents/skills/` 並補符號連結，原外掛已解除安裝。三工具均已驗證載入。
-- 2026-12-19 CC Switch 技能轉共用：CC Switch 原存放在 `~/.cc-switch/skills/` 的 6 個技能（find-skills、graphify、ponytail、skill-security、ui-ux-pro-max、using-superpowers）已遷移至 `~/.agents/skills/`，`~/.cc-switch/skills/` 已清空；Claude Code 與 Hermes 的符號連結重新指向共用目錄。共用目錄現有 20 個技能，OpenClaw 原生掃描即可全部取得。
+- 2026-12-19 CC Switch 技能轉共用：CC Switch 原存放在 `~/.cc-switch/skills/` 的 6 個技能（find-skills、graphify、ponytail、skill-security、ui-ux-pro-max、using-superpowers）已遷移至 `~/.agents/skills/`，`~/.cc-switch/skills/` 已清空；Claude Code 與 Hermes 的符號連結重新指向共用目錄。共用目錄當時有 20 個技能（2026-12-26 為 22 個），OpenClaw 原生掃描即可全部取得。
 - 2026-12-19 graphify 檔名修正：共用目錄的 `graphify/skill.md` 是小寫，Hermes 掃描器大小寫敏感導致載入失敗（macOS 檔案系統不區分大小寫故其他工具正常），已改名為 `SKILL.md`。三工具驗證 6 個新遷入技能全部載入成功。
